@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake Tweet Generator — Free Realistic X Post Maker | FauxPost</title>
+  <meta name="description" content="Free fake tweet generator. Make a realistic X (Twitter) post with any name, avatar, blue check, likes and reposts. Light, Dim & Dark themes. No signup — download as PNG on mobile or desktop.">
+  <link rel="canonical" href="https://fauxpost.app/fake-tweet/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <meta name="google-adsense-account" content="ca-pub-PLACEHOLDER">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fake Tweet Generator — realistic X post maker">
+  <meta property="og:description" content="Make a realistic fake tweet with any name, avatar, blue check, likes & reposts. Free, no signup, works on mobile.">
+  <meta property="og:url" content="https://fauxpost.app/fake-tweet/">
+  <meta property="og:image" content="https://fauxpost.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fauxpost.app/og.png">
+  <meta name="theme-color" content="#0b0d12">
+
+  <link rel="stylesheet" href="../vendor/nvds/tokens.css">
+  <link rel="stylesheet" href="../vendor/nvds/ds.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tweet.css">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Fake Tweet Generator",
+   "applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},
+   "description":"Free fake tweet / X post generator for memes, parody and mockups."}
+  </script>
+</head>
+<body>
+  <a class="nv-skip-link" href="#main">Skip to content</a>
+  <main id="main" class="fx-wrap">
+    <div class="fx-topbar">
+      <a class="fx-brand" href="../"><span class="fx-logo">F</span> Faux<b>Post</b></a>
+    </div>
+    <a class="fx-back" href="../">‹ All generators</a>
+
+    <header class="fx-hero" style="padding:10px 0 18px">
+      <h1 style="font-size:clamp(1.7rem,1.3rem+2vw,2.6rem)">Fake Tweet Generator</h1>
+      <p>Build a realistic X post, then download it as a crisp PNG. Everything stays in your browser.</p>
+    </header>
+
+    <div class="fx-editor">
+      <!-- Controls -->
+      <section class="fx-panel" aria-label="Tweet options">
+        <h2>Customize</h2>
+        <p class="fx-panel-sub">Edit anything — the preview updates live.</p>
+
+        <div class="fx-field">
+          <label>Profile photo</label>
+          <label class="fx-file"><span class="fx-file-btn">Upload avatar</span>
+            <input type="file" id="tw-avatar-input" accept="image/*">
+            <span id="tw-avatar-name">stays on your device</span>
+          </label>
+        </div>
+
+        <div class="fx-field">
+          <label for="tw-name-input">Display name</label>
+          <input type="text" id="tw-name-input" value="Jane Doe" maxlength="50">
+        </div>
+
+        <div class="fx-field">
+          <label for="tw-handle-input">Username</label>
+          <input type="text" id="tw-handle-input" value="janedoe" maxlength="30">
+        </div>
+
+        <div class="fx-field">
+          <label class="fx-check"><input type="checkbox" id="tw-verified-input" checked> Verified badge</label>
+          <div class="fx-seg" id="tw-vcolor" role="group" aria-label="Badge color" style="margin-top:8px">
+            <button type="button" data-color="blue" aria-pressed="true">Blue</button>
+            <button type="button" data-color="gold" aria-pressed="false">Gold</button>
+            <button type="button" data-color="gray" aria-pressed="false">Gray</button>
+          </div>
+        </div>
+
+        <div class="fx-field">
+          <label for="tw-text-input">Tweet text</label>
+          <textarea id="tw-text-input" maxlength="600">just set up my FauxPost 🐣 this fake tweet looks way too real</textarea>
+        </div>
+
+        <div class="fx-field">
+          <div class="fx-row">
+            <div><label for="tw-time-input">Time</label><input type="text" id="tw-time-input" value="3:42 PM"></div>
+            <div><label for="tw-date-input">Date</label><input type="text" id="tw-date-input" value="Jul 4, 2026"></div>
+          </div>
+        </div>
+
+        <div class="fx-field">
+          <label>Engagement</label>
+          <div class="fx-row-3">
+            <div><label for="tw-replies-input" style="font-size:.7rem">Replies</label><input type="text" id="tw-replies-input" value="128"></div>
+            <div><label for="tw-reposts-input" style="font-size:.7rem">Reposts</label><input type="text" id="tw-reposts-input" value="892"></div>
+            <div><label for="tw-likes-input" style="font-size:.7rem">Likes</label><input type="text" id="tw-likes-input" value="5678"></div>
+          </div>
+        </div>
+        <div class="fx-field">
+          <label for="tw-views-input">Views</label>
+          <input type="text" id="tw-views-input" value="120000">
+        </div>
+
+        <div class="fx-field">
+          <label>Theme</label>
+          <div class="fx-seg" id="tw-theme" role="group" aria-label="Theme">
+            <button type="button" data-theme="light" aria-pressed="true">Light</button>
+            <button type="button" data-theme="dim" aria-pressed="false">Dim</button>
+            <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+
+        <button class="fx-generate" id="tw-generate" type="button">⬇ Generate PNG</button>
+        <button class="fx-prolink" type="button" data-pro-trigger>🔓 Remove watermark</button>
+      </section>
+
+      <!-- Preview -->
+      <section aria-label="Preview">
+        <div class="fx-stage">
+          <div class="fx-scaler" id="tw-scaler">
+            <div class="fx-capture tw-capture" id="capture" data-theme="light">
+              <div class="tw-card">
+                <div class="tw-head">
+                  <div class="tw-avatar" id="tw-avatar"><span class="tw-ava-fallback" id="tw-ava-fallback">J</span></div>
+                  <div class="tw-idcol">
+                    <div class="tw-nameline">
+                      <span class="tw-name" id="tw-name">Jane Doe</span>
+                      <span class="tw-verified on" id="tw-verified" aria-hidden="true">
+                        <svg viewBox="0 0 22 22"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></svg>
+                      </span>
+                    </div>
+                    <div class="tw-handle" id="tw-handle">@janedoe</div>
+                  </div>
+                  <span class="tw-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                  </span>
+                </div>
+
+                <div class="tw-text" id="tw-text"></div>
+                <div class="tw-meta" id="tw-meta"></div>
+                <div class="tw-divider"></div>
+
+                <div class="tw-actions">
+                  <span class="tw-act reply"><svg viewBox="0 0 24 24"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.96-1.607 5.68-4.196 7.11l-8.054 4.46v-3.69h-.067c-4.49.1-8.183-3.51-8.183-8.01z"></path></svg><span class="tw-c" id="tw-replies">128</span></span>
+                  <span class="tw-act repost"><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"></path></svg><span class="tw-c" id="tw-reposts">892</span></span>
+                  <span class="tw-act like"><svg viewBox="0 0 24 24"><path d="M16.697 5.5c-1.222-.06-2.679.51-3.89 2.16l-.805 1.09-.806-1.09C9.984 6.01 8.526 5.44 7.304 5.5c-1.243.07-2.349.78-2.91 1.91-.552 1.12-.633 2.78.479 4.82 1.074 1.97 3.257 4.27 7.129 6.61 3.87-2.34 6.052-4.64 7.126-6.61 1.111-2.04 1.03-3.7.477-4.82-.561-1.13-1.666-1.84-2.908-1.91z"></path></svg><span class="tw-c" id="tw-likes">5.7K</span></span>
+                  <span class="tw-act views"><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"></path></svg><span class="tw-c" id="tw-views">120K</span></span>
+                  <span class="tw-act share"><svg viewBox="0 0 24 24"><path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"></path></svg></span>
+                </div>
+              </div>
+              <div class="fx-watermark">fauxpost.app</div>
+            </div>
+          </div>
+        </div>
+        <p class="fx-stage-hint">Preview scales to fit — the exported PNG is full resolution.</p>
+      </section>
+    </div>
+
+    <div class="fx-disclaimer">
+      <b>For memes, parody & mockups only.</b> Don't use fake posts to impersonate, deceive or harass real people.
+    </div>
+    <footer class="fx-footer"><p>100% in your browser · nothing is uploaded · <a href="../">FauxPost Studio</a></p></footer>
+  </main>
+
+  <script src="../vendor/nvds/ds.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="../shared/export.js"></script>
+  <script src="../shared/pro.js"></script>
+  <script src="tweet.js" defer></script>
+</body>
+</html>

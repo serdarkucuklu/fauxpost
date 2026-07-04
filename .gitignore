@@ -1,0 +1,9 @@
+# FauxPost Studio — static site, no build
+.DS_Store
+Thumbs.db
+node_modules/
+.pwtest/node_modules/
+*.log
+.env
+.vercel
+api/*_test.png

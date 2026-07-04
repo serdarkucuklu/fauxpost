@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake Instagram DM Generator — Free IG Direct Message Maker | FauxPost</title>
+  <meta name="description" content="Free fake Instagram DM generator. Create a realistic IG direct message conversation with any username, avatar and messages. No signup — download as PNG on mobile or desktop.">
+  <link rel="canonical" href="https://fauxpost.app/fake-instagram-dm/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <meta name="google-adsense-account" content="ca-pub-PLACEHOLDER">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fake Instagram DM Generator">
+  <meta property="og:description" content="Create a realistic fake Instagram DM chat for memes & mockups. Free, no signup, works on mobile.">
+  <meta property="og:url" content="https://fauxpost.app/fake-instagram-dm/">
+  <meta property="og:image" content="https://fauxpost.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0d12">
+
+  <link rel="stylesheet" href="../vendor/nvds/tokens.css">
+  <link rel="stylesheet" href="../vendor/nvds/ds.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="igdm.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Fake Instagram DM Generator","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}
+  </script>
+</head>
+<body>
+  <a class="nv-skip-link" href="#main">Skip to content</a>
+  <main id="main" class="fx-wrap">
+    <div class="fx-topbar"><a class="fx-brand" href="../"><span class="fx-logo">F</span> Faux<b>Post</b></a></div>
+    <a class="fx-back" href="../">‹ All generators</a>
+    <header class="fx-hero" style="padding:10px 0 18px">
+      <h1 style="font-size:clamp(1.7rem,1.3rem+2vw,2.6rem)">Fake Instagram DM Generator</h1>
+      <p>Build a realistic Instagram direct-message chat and download it as a PNG. Everything stays in your browser.</p>
+    </header>
+
+    <div class="fx-editor">
+      <section class="fx-panel" aria-label="DM options">
+        <h2>Customize</h2>
+        <p class="fx-panel-sub">Add messages, pick who sends each one.</p>
+
+        <div class="fx-field">
+          <label for="ig-user-input">Username</label>
+          <input type="text" id="ig-user-input" value="alex.jpg" maxlength="40">
+        </div>
+        <div class="fx-field">
+          <label class="fx-check"><input type="checkbox" id="ig-verified-input"> Verified badge</label>
+        </div>
+        <div class="fx-field">
+          <label>Profile photo</label>
+          <label class="fx-file"><span class="fx-file-btn">Upload avatar</span>
+            <input type="file" id="ig-avatar-input" accept="image/*"><span id="ig-avatar-name">optional · stays on your device</span>
+          </label>
+        </div>
+        <div class="fx-field">
+          <label for="ig-active-input">Status line</label>
+          <input type="text" id="ig-active-input" value="Active 4m ago">
+        </div>
+        <div class="fx-field">
+          <label>Messages</label>
+          <div class="fx-msgs" id="ig-msgs"></div>
+          <button type="button" class="fx-addmsg" id="ig-addmsg">+ Add message</button>
+        </div>
+        <div class="fx-field">
+          <label>Theme</label>
+          <div class="fx-seg" id="ig-theme" role="group" aria-label="Theme">
+            <button type="button" data-theme="dark" aria-pressed="true">Dark</button>
+            <button type="button" data-theme="light" aria-pressed="false">Light</button>
+          </div>
+        </div>
+        <button class="fx-generate" id="ig-generate" type="button">⬇ Generate PNG</button>
+        <button class="fx-prolink" type="button" data-pro-trigger>🔓 Remove watermark</button>
+      </section>
+
+      <section aria-label="Preview">
+        <div class="fx-stage">
+          <div class="fx-scaler" id="ig-scaler">
+            <div class="fx-capture ig-capture" id="capture" data-theme="dark">
+              <div class="ig-nav">
+                <span class="ig-back" aria-hidden="true">‹</span>
+                <div class="ig-nav-ava" id="ig-avatar"><span class="ig-ava-fallback" id="ig-ava-fallback">A</span></div>
+                <div class="ig-nav-id">
+                  <div class="ig-nav-name"><span id="ig-user">alex.jpg</span>
+                    <span class="ig-verified" id="ig-verified" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l2.6 2.1 3.3-.3 1.1 3.2 2.9 1.6-.9 3.2.9 3.2-2.9 1.6-1.1 3.2-3.3-.3L12 23l-2.6-2.1-3.3.3-1.1-3.2L2.1 16.3 3 13.1 2.1 9.9 5 8.3l1.1-3.2 3.3.3zM10.4 15.8l5.7-5.7-1.3-1.3-4.4 4.4-2-2-1.3 1.3z"/></svg></span>
+                  </div>
+                  <div class="ig-nav-active" id="ig-active">Active 4m ago</div>
+                </div>
+                <span class="ig-nav-icons" aria-hidden="true">📞 ⓘ</span>
+              </div>
+              <div class="ig-thread" id="ig-thread"></div>
+              <div class="ig-inputbar"><div class="ig-field"><span>Message...</span><span>♡</span></div></div>
+              <div class="fx-watermark">fauxpost.app</div>
+            </div>
+          </div>
+        </div>
+        <p class="fx-stage-hint">Preview scales to fit — the exported PNG is full resolution.</p>
+      </section>
+    </div>
+
+    <div class="fx-disclaimer"><b>For memes, parody & mockups only.</b> Don't use fake DMs to impersonate, deceive or harass real people.</div>
+    <footer class="fx-footer"><p>100% in your browser · nothing is uploaded · <a href="../">FauxPost Studio</a></p></footer>
+  </main>
+
+  <script src="../vendor/nvds/ds.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="../shared/export.js"></script>
+  <script src="../shared/pro.js"></script>
+  <script src="igdm.js" defer></script>
+</body>
+</html>

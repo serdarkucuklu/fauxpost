@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake iMessage Generator — Free iPhone Text Chat Maker | FauxPost</title>
+  <meta name="description" content="Free fake iMessage generator. Create a realistic iPhone text conversation with blue and gray bubbles, contact name and status bar. No signup — download as PNG on mobile or desktop.">
+  <link rel="canonical" href="https://fauxpost.app/fake-imessage/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <meta name="google-adsense-account" content="ca-pub-PLACEHOLDER">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fake iMessage Generator — iPhone text chat maker">
+  <meta property="og:description" content="Create a realistic fake iPhone text conversation with blue & gray bubbles. Free, no signup, works on mobile.">
+  <meta property="og:url" content="https://fauxpost.app/fake-imessage/">
+  <meta property="og:image" content="https://fauxpost.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fauxpost.app/og.png">
+  <meta name="theme-color" content="#0b0d12">
+
+  <link rel="stylesheet" href="../vendor/nvds/tokens.css">
+  <link rel="stylesheet" href="../vendor/nvds/ds.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="imessage.css">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Fake iMessage Generator",
+   "applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},
+   "description":"Free fake iMessage / iPhone text chat generator for memes, parody and mockups."}
+  </script>
+</head>
+<body>
+  <a class="nv-skip-link" href="#main">Skip to content</a>
+  <main id="main" class="fx-wrap">
+    <div class="fx-topbar">
+      <a class="fx-brand" href="../"><span class="fx-logo">F</span> Faux<b>Post</b></a>
+    </div>
+    <a class="fx-back" href="../">‹ All generators</a>
+
+    <header class="fx-hero" style="padding:10px 0 18px">
+      <h1 style="font-size:clamp(1.7rem,1.3rem+2vw,2.6rem)">Fake iMessage Generator</h1>
+      <p>Build a realistic iPhone text conversation and download it as a PNG. Everything stays in your browser.</p>
+    </header>
+
+    <div class="fx-editor">
+      <!-- Controls -->
+      <section class="fx-panel" aria-label="Chat options">
+        <h2>Customize</h2>
+        <p class="fx-panel-sub">Add messages, pick who sends each one.</p>
+
+        <div class="fx-field">
+          <label for="im-cname-input">Contact name</label>
+          <input type="text" id="im-cname-input" value="Alex" maxlength="40">
+        </div>
+
+        <div class="fx-field">
+          <label>Contact photo</label>
+          <label class="fx-file"><span class="fx-file-btn">Upload avatar</span>
+            <input type="file" id="im-avatar-input" accept="image/*">
+            <span id="im-avatar-name">optional · stays on your device</span>
+          </label>
+        </div>
+
+        <div class="fx-field">
+          <div class="fx-row">
+            <div><label for="im-sbtime-input">Status bar time</label><input type="text" id="im-sbtime-input" value="9:41"></div>
+            <div><label for="im-timelabel-input">Chat time label</label><input type="text" id="im-timelabel-input" value="Today 9:41 AM"></div>
+          </div>
+        </div>
+
+        <div class="fx-field">
+          <label>Messages</label>
+          <div class="fx-msgs" id="im-msgs"></div>
+          <button type="button" class="fx-addmsg" id="im-addmsg">+ Add message</button>
+        </div>
+
+        <div class="fx-field">
+          <label>Theme</label>
+          <div class="fx-seg" id="im-theme" role="group" aria-label="Theme">
+            <button type="button" data-theme="light" aria-pressed="true">Light</button>
+            <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+
+        <button class="fx-generate" id="im-generate" type="button">⬇ Generate PNG</button>
+        <button class="fx-prolink" type="button" data-pro-trigger>🔓 Remove watermark</button>
+      </section>
+
+      <!-- Preview -->
+      <section aria-label="Preview">
+        <div class="fx-stage">
+          <div class="fx-scaler" id="im-scaler">
+            <div class="fx-capture im-capture" id="capture" data-theme="light">
+              <div class="im-statusbar">
+                <span class="im-sb-time" id="im-sbtime">9:41</span>
+                <span class="im-sb-icons">
+                  <svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.6" y="5" width="3" height="6" rx="1"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.8" y="0" width="3" height="11" rx="1"/></svg>
+                  <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 9.4a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zM8 5.1c1.7 0 3.3.66 4.5 1.85l1.2-1.2A8 8 0 008 3.5 8 8 0 002.3 5.75l1.2 1.2A6.4 6.4 0 018 5.1zM8 .8A11.5 11.5 0 000 4l1.2 1.2A9.8 9.8 0 018 2.4c2.6 0 5 1 6.8 2.8L16 4A11.5 11.5 0 008 .8z"/></svg>
+                  <svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x="0.6" y="0.6" width="21.8" height="11.8" rx="3" fill="none" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="19" height="9" rx="1.5"/><rect x="24" y="4.2" width="2" height="4.6" rx="1"/></svg>
+                </span>
+              </div>
+              <div class="im-navbar">
+                <span class="im-back" aria-hidden="true">‹</span>
+                <div class="im-contact">
+                  <div class="im-contact-ava" id="im-avatar"><span class="im-ava-fallback" id="im-ava-fallback">A</span></div>
+                  <div class="im-contact-name"><span id="im-cname">Alex</span><span class="chev">﹀</span></div>
+                </div>
+                <span class="im-facetime" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 22 14"><path d="M2 1h11a2 2 0 012 2v8a2 2 0 01-2 2H2a2 2 0 01-2-2V3a2 2 0 012-2zm18 2.2l-4 2.6v2.4l4 2.6z"/></svg></span>
+              </div>
+              <div class="im-time" id="im-timelabel"></div>
+              <div class="im-thread" id="im-thread"></div>
+              <div class="im-inputbar">
+                <span class="im-plus">+</span>
+                <div class="im-field"><span>iMessage</span><span>◎</span></div>
+              </div>
+              <div class="fx-watermark">fauxpost.app</div>
+            </div>
+          </div>
+        </div>
+        <p class="fx-stage-hint">Preview scales to fit — the exported PNG is full resolution.</p>
+      </section>
+    </div>
+
+    <div class="fx-disclaimer">
+      <b>For memes, parody & mockups only.</b> Don't use fake chats to impersonate, deceive or harass real people.
+    </div>
+    <footer class="fx-footer"><p>100% in your browser · nothing is uploaded · <a href="../">FauxPost Studio</a></p></footer>
+  </main>
+
+  <script src="../vendor/nvds/ds.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="../shared/export.js"></script>
+  <script src="../shared/pro.js"></script>
+  <script src="imessage.js" defer></script>
+</body>
+</html>

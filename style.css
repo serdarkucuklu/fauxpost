@@ -1,0 +1,211 @@
+/* FauxPost Studio — shared tool chrome (hub + generator pages).
+   The fake posts themselves are styled in tweet.css / imessage.css (scoped, isolated). */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-image:
+    radial-gradient(720px 420px at 12% -8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    radial-gradient(640px 420px at 100% 0%, color-mix(in srgb, #ff5c8a 12%, transparent), transparent 55%);
+  min-height: 100vh;
+}
+a { color: inherit; }
+img { max-width: 100%; }
+
+.fx-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 72px; }
+
+/* ─── Top bar ─────────────────────────────────────────────────────────────── */
+.fx-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; margin-bottom: 12px;
+}
+.fx-brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 800; letter-spacing: -.02em; font-size: 1.15rem; text-decoration: none;
+}
+.fx-brand .fx-logo {
+  width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--accent), #ff5c8a); color: #fff; font-weight: 900;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.fx-brand b { color: var(--accent); }
+.fx-topnav { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ─── Hero ────────────────────────────────────────────────────────────────── */
+.fx-hero { text-align: center; padding: 26px 0 30px; }
+.fx-eyebrow {
+  font-size: .72rem; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin: 0 0 12px;
+}
+.fx-hero h1 {
+  margin: 0 0 12px; font-size: clamp(2.1rem, 1.4rem + 3.4vw, 3.6rem);
+  line-height: 1.04; letter-spacing: -.03em; font-weight: 800;
+}
+.fx-hero h1 .grad {
+  background: linear-gradient(100deg, var(--accent), #ff7eb3 70%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.fx-hero p { margin: 0 auto; max-width: 620px; color: var(--text-muted); font-size: 1.05rem; }
+
+/* ─── Generator grid (hub) ────────────────────────────────────────────────── */
+.fx-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px; margin-top: 26px;
+}
+.fx-tool {
+  display: flex; flex-direction: column; gap: 10px; text-decoration: none;
+  padding: 20px; border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  border: 1px solid var(--border);
+  transition: transform var(--dur-base) var(--ease-standard), border-color var(--dur-base), box-shadow var(--dur-base);
+}
+.fx-tool:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: var(--elev-3); }
+.fx-tool[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+.fx-tool-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: var(--surface-2); }
+.fx-tool h3 { margin: 0; font-size: 1.05rem; letter-spacing: -.01em; }
+.fx-tool p { margin: 0; color: var(--text-muted); font-size: .9rem; }
+.fx-tool .fx-soon { align-self: flex-start; margin-top: auto; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); border: 1px dashed var(--border); border-radius: 999px; padding: 2px 8px; }
+
+/* ─── Generator page: two-panel layout ────────────────────────────────────── */
+.fx-editor { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 22px; align-items: start; margin-top: 18px; }
+@media (max-width: 860px) { .fx-editor { grid-template-columns: 1fr; } }
+
+.fx-panel {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 18px; box-shadow: var(--elev-2);
+}
+.fx-panel h2 { margin: 0 0 4px; font-size: 1rem; }
+.fx-panel .fx-panel-sub { margin: 0 0 14px; color: var(--text-muted); font-size: .85rem; }
+
+.fx-field { margin-bottom: 14px; }
+.fx-field > label { display: block; font-size: .78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+.fx-field input[type="text"], .fx-field input[type="number"], .fx-field textarea, .fx-field select {
+  width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  border-radius: var(--radius-sm); padding: 10px 12px; font: inherit; font-size: .92rem; outline: none;
+  transition: border-color var(--dur-base);
+}
+.fx-field textarea { resize: vertical; min-height: 78px; line-height: 1.4; }
+.fx-field input:focus, .fx-field textarea:focus, .fx-field select:focus { border-color: var(--accent); }
+.fx-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fx-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+.fx-check { display: flex; align-items: center; gap: 8px; font-size: .9rem; cursor: pointer; }
+.fx-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.fx-seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.fx-seg button {
+  border: none; background: transparent; color: var(--text-muted); cursor: pointer;
+  padding: 6px 12px; border-radius: 999px; font: 600 .82rem var(--font-sans);
+  transition: background var(--dur-base), color var(--dur-base);
+}
+.fx-seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-contrast); }
+
+.fx-file { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: .85rem; color: var(--text-muted); }
+.fx-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.fx-file .fx-file-btn { border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius-sm); padding: 8px 12px; color: var(--text); font-weight: 600; }
+
+.fx-generate {
+  width: 100%; margin-top: 6px; padding: 13px 18px; font-size: .98rem; font-weight: 700;
+  border: none; border-radius: var(--radius-pill); cursor: pointer; color: var(--accent-contrast);
+  background: linear-gradient(120deg, var(--accent), #ff5c8a);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 34%, transparent);
+  transition: transform var(--dur-fast), box-shadow var(--dur-base), filter var(--dur-base);
+}
+.fx-generate:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.fx-generate:active { transform: translateY(0) scale(.99); }
+.fx-generate:disabled { opacity: .7; cursor: default; }
+
+/* messages editor (imessage) */
+.fx-msgs { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.fx-msg { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.fx-msg .fx-side { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: var(--radius-sm); padding: 8px 10px; font: 600 .78rem var(--font-sans); cursor: pointer; white-space: nowrap; }
+.fx-msg .fx-side[data-side="me"] { color: #fff; background: #1c8cff; border-color: #1c8cff; }
+.fx-msg input { width: 100%; }
+.fx-msg .fx-del { border: none; background: transparent; color: var(--text-muted); font-size: 1.1rem; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+.fx-msg .fx-del:hover { color: var(--down); background: color-mix(in srgb, var(--down) 14%, transparent); }
+.fx-addmsg { border: 1px dashed var(--border); background: transparent; color: var(--text-muted); width: 100%; padding: 9px; border-radius: var(--radius-sm); cursor: pointer; font: 600 .85rem var(--font-sans); }
+.fx-addmsg:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+
+/* ─── Preview stage ───────────────────────────────────────────────────────── */
+.fx-stage {
+  position: relative; display: flex; align-items: flex-start; justify-content: center;
+  padding: 26px 16px; border-radius: var(--radius-lg);
+  background:
+    linear-gradient(color-mix(in srgb, var(--surface) 40%, transparent), color-mix(in srgb, var(--surface) 40%, transparent)),
+    repeating-conic-gradient(rgba(255,255,255,.04) 0% 25%, transparent 0% 50%) 0 / 22px 22px;
+  border: 1px solid var(--border); overflow: hidden;
+}
+.fx-scaler { width: 100%; display: flex; justify-content: center; }
+/* the actual capture node keeps natural size; JS transform-scales it to fit */
+.fx-capture { transform-origin: top center; }
+
+.fx-watermark {
+  text-align: center; margin-top: 12px; font-size: 13px; letter-spacing: .04em;
+  color: rgba(128,128,128,.65); font-weight: 700; font-family: var(--font-sans);
+}
+.fx-stage-hint { text-align: center; color: var(--text-muted); font-size: .82rem; margin-top: 10px; }
+
+/* ─── fx-modal (delivery of the PNG in any environment) ───────────────────── */
+.fx-modal-overlay {
+  position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(0,0,0,.66); z-index: var(--z-modal); backdrop-filter: blur(3px);
+}
+.fx-modal-overlay.open { display: flex; }
+.fx-modal {
+  position: relative; width: min(440px, 100%); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--elev-4);
+  padding: 22px; text-align: center;
+}
+.fx-modal-close { position: absolute; top: 10px; right: 12px; background: none; border: none; color: var(--text-muted); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.fx-modal-title { margin: 2px 0 14px; font-size: 1.15rem; }
+.fx-modal-imgwrap { background: repeating-conic-gradient(rgba(255,255,255,.05) 0% 25%, transparent 0% 50%) 0 / 18px 18px; border-radius: var(--radius-md); padding: 10px; }
+.fx-modal-img { display: block; margin: 0 auto; max-height: 46vh; border-radius: 8px; box-shadow: var(--elev-2); }
+.fx-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 6px; }
+.fx-modal-actions .nv-btn { text-decoration: none; }
+.fx-modal-hint { color: var(--text-muted); font-size: .82rem; margin: 8px 0 0; }
+.fx-modal-hint.inapp { color: var(--accent); }
+
+/* ─── Disclaimer + footer ─────────────────────────────────────────────────── */
+.fx-disclaimer {
+  margin-top: 26px; padding: 14px 16px; border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--down) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--down) 26%, var(--border));
+  color: var(--text-muted); font-size: .82rem;
+}
+.fx-disclaimer b { color: var(--text); }
+.fx-footer { margin-top: 30px; text-align: center; color: var(--text-muted); font-size: .82rem; }
+.fx-footer a { color: var(--accent); text-decoration: none; }
+
+/* ─── AdSense slot card ───────────────────────────────────────────────────── */
+.fx-ad { margin-top: 22px; padding: 10px; border: 1px dashed var(--border); border-radius: var(--radius-md); text-align: center; }
+.fx-ad-label { display: block; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+
+.fx-back { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); text-decoration: none; font-size: .88rem; margin-bottom: 4px; }
+.fx-back:hover { color: var(--accent); }
+
+/* ─── Freemium "Pro" (remove watermark) ───────────────────────────────────── */
+.fx-prolink { display: block; width: 100%; margin-top: 10px; background: none; border: none; color: var(--text-muted); font: 600 .82rem var(--font-sans); cursor: pointer; text-align: center; padding: 6px; }
+.fx-prolink:hover { color: var(--accent); }
+body.pro .fx-watermark { display: none !important; }
+body.pro .fx-prolink { color: var(--up); cursor: default; }
+
+.pro-sub { color: var(--text-muted); font-size: .88rem; margin: 2px 0 16px; }
+.pro-sub b { color: var(--accent); }
+.pro-buy { display: inline-flex; width: 100%; justify-content: center; text-decoration: none; font-size: .98rem; padding: 12px 18px; }
+.pro-divider { display: flex; align-items: center; margin: 16px 0; color: var(--text-muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+.pro-divider::before, .pro-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.pro-divider span { padding: 0 10px; }
+.pro-activate { display: flex; gap: 8px; }
+.pro-activate input { flex: 1; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius-sm); padding: 10px 12px; font: inherit; font-size: .9rem; outline: none; }
+.pro-activate input:focus { border-color: var(--accent); }
+.pro-msg { min-height: 1.1em; font-size: .82rem; margin: 10px 0 0; color: var(--text-muted); }
+.pro-msg.ok { color: var(--up); }
+.pro-msg.err { color: var(--down); }

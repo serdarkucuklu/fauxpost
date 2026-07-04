@@ -1,0 +1,69 @@
+/* Fake iMessage / iPhone chat — SCOPED .im-* styles that mimic iOS Messages.
+   Two authentic themes (light / dark) via data-theme on .im-capture.
+   Capture-safe for html2canvas 1.4.1: background-image avatars, no backdrop-filter. */
+
+.im-capture {
+  --phone-bg: #ffffff; --nav-bg: #f6f6f6; --text: #000000; --sec: #8e8e93;
+  --in-bg: #e9e9eb; --in-text: #000000; --out-text: #ffffff; --border: #d9d9de;
+  width: 380px; box-sizing: border-box; padding: 0;
+  background: var(--phone-bg);
+  border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.im-capture[data-theme="dark"] {
+  --phone-bg: #000000; --nav-bg: #101012; --text: #ffffff; --sec: #8d8d93;
+  --in-bg: #26262a; --in-text: #ffffff; --border: #2a2a2e;
+}
+
+/* status bar */
+.im-statusbar { display: flex; align-items: center; justify-content: space-between; padding: 9px 22px 4px; color: var(--text); }
+.im-sb-time { font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+.im-sb-icons { display: flex; align-items: center; }
+.im-sb-icons svg { display: block; margin-left: 6px; fill: var(--text); }
+
+/* nav bar (contact) */
+.im-navbar { display: flex; align-items: center; padding: 4px 14px 10px; border-bottom: 1px solid var(--border); background: var(--nav-bg); }
+.im-back { color: #0a84ff; font-size: 26px; line-height: 1; flex: 0 0 auto; width: 30px; }
+.im-contact { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.im-contact-ava {
+  width: 50px; height: 50px; border-radius: 50%; background: #c7c7cc; background-size: cover; background-position: center;
+  display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 20px; margin-bottom: 3px;
+}
+.im-contact-ava.has-img .im-ava-fallback { display: none; }
+.im-contact-name { color: var(--text); font-size: 13px; font-weight: 500; display: flex; align-items: center; }
+.im-contact-name .chev { color: var(--sec); margin-left: 4px; font-size: 11px; }
+.im-facetime { flex: 0 0 auto; width: 30px; text-align: right; }
+.im-facetime svg { fill: #0a84ff; display: inline-block; }
+
+/* thread */
+.im-thread { padding: 14px 16px 8px; display: flex; flex-direction: column; }
+.im-row { display: flex; margin-bottom: 3px; }
+.im-row.im-them { justify-content: flex-start; }
+.im-row.im-me { justify-content: flex-end; }
+.im-row.grp-end { margin-bottom: 10px; }
+
+.im-bubble {
+  position: relative; max-width: 72%; padding: 8px 13px; font-size: 16px; line-height: 1.3;
+  border-radius: 18px; word-wrap: break-word; overflow-wrap: anywhere; z-index: 0;
+}
+.im-them .im-bubble { background: var(--in-bg); color: var(--in-text); border-bottom-left-radius: 18px; }
+.im-me .im-bubble { background: #1c8cff; background-image: linear-gradient(180deg, #37a1ff, #0a7dff); color: var(--out-text); }
+
+/* tails on the last bubble of a consecutive group */
+.im-them .im-bubble.tail { border-bottom-left-radius: 6px; }
+.im-them .im-bubble.tail::before { content: ""; position: absolute; bottom: 0; left: -6px; width: 16px; height: 18px; background: var(--in-bg); border-bottom-right-radius: 16px; z-index: -1; }
+.im-them .im-bubble.tail::after { content: ""; position: absolute; bottom: 0; left: -11px; width: 11px; height: 18px; background: var(--phone-bg); border-bottom-right-radius: 12px; z-index: -1; }
+.im-me .im-bubble.tail { border-bottom-right-radius: 6px; }
+.im-me .im-bubble.tail::before { content: ""; position: absolute; bottom: 0; right: -6px; width: 16px; height: 18px; background: #0a7dff; border-bottom-left-radius: 16px; z-index: -1; }
+.im-me .im-bubble.tail::after { content: ""; position: absolute; bottom: 0; right: -11px; width: 11px; height: 18px; background: var(--phone-bg); border-bottom-left-radius: 12px; z-index: -1; }
+
+/* timestamp separator */
+.im-time { text-align: center; color: var(--sec); font-size: 11px; margin: 8px 0 10px; }
+.im-time b { color: var(--text); font-weight: 600; }
+
+/* input bar */
+.im-inputbar { display: flex; align-items: center; padding: 8px 12px 12px; }
+.im-plus { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: var(--in-bg); color: var(--sec); font-size: 22px; line-height: 30px; text-align: center; }
+.im-field { flex: 1 1 auto; margin-left: 8px; border: 1px solid var(--border); border-radius: 16px; padding: 6px 12px; color: var(--sec); font-size: 15px; display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+
+.im-capture .fx-watermark { color: var(--sec); opacity: .85; padding: 4px 0 10px; margin: 0; }

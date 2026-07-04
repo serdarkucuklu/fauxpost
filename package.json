@@ -1,0 +1,11 @@
+{
+  "name": "fauxpost-api",
+  "private": true,
+  "type": "module",
+  "description": "FauxPost image-generation API (Vercel serverless functions). The consumer site is static and needs no build.",
+  "dependencies": {
+    "satori": "^0.10.13",
+    "satori-html": "^0.3.2",
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

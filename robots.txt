@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fauxpost.app/sitemap.xml

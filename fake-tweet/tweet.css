@@ -1,0 +1,68 @@
+/* Fake Tweet / X post — SCOPED .tw-* styles that pixel-mimic X.
+   Isolated from NVDS tokens on purpose. Capture-safe: no `gap`, no backdrop-filter
+   inside the capture node (html2canvas 1.4.1). Avatars use background-image (object-fit
+   is unreliable in html2canvas). Three authentic X themes via data-theme on .tw-capture. */
+
+.tw-capture {
+  --bg: #f7f9f9; --card: #ffffff;
+  --tw-text: #0f1419; --tw-sec: #536471; --tw-border: #cfd9de; --tw-blue: #1d9bf0;
+  width: 540px; box-sizing: border-box; padding: 22px;
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.tw-capture[data-theme="dim"] {
+  --bg: #192734; --card: #15202b; --tw-text: #f7f9f9; --tw-sec: #8b98a5; --tw-border: #38444d;
+}
+.tw-capture[data-theme="dark"] {
+  --bg: #000000; --card: #000000; --tw-text: #e7e9ea; --tw-sec: #71767b; --tw-border: #2f3336;
+}
+
+.tw-card {
+  background: var(--card); color: var(--tw-text);
+  border: 1px solid var(--tw-border); border-radius: 16px;
+  padding: 14px 16px 10px;
+}
+
+.tw-head { display: flex; align-items: flex-start; }
+.tw-avatar {
+  width: 48px; height: 48px; border-radius: 50%; margin-right: 12px; flex: 0 0 auto;
+  background: #8899a6; background-size: cover; background-position: center;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 18px; overflow: hidden;
+}
+.tw-avatar.has-img .tw-ava-fallback { display: none; }
+.tw-idcol { flex: 1 1 auto; min-width: 0; }
+.tw-nameline { display: flex; align-items: center; line-height: 1.2; }
+.tw-name { font-weight: 800; font-size: 15px; color: var(--tw-text); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tw-verified { display: none; margin-left: 3px; flex: 0 0 auto; }
+.tw-verified.on { display: inline-flex; }
+.tw-verified svg { width: 19px; height: 19px; fill: var(--tw-blue); display: block; }
+.tw-verified.gold svg { fill: #d18800; }
+.tw-verified.gray svg { fill: #829aab; }
+.tw-handle { color: var(--tw-sec); font-size: 15px; line-height: 1.2; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tw-logo { margin-left: 12px; flex: 0 0 auto; align-self: flex-start; }
+.tw-logo svg { width: 22px; height: 22px; fill: var(--tw-text); display: block; }
+
+.tw-text {
+  font-size: 23px; line-height: 1.35; color: var(--tw-text);
+  margin: 12px 0 12px; word-wrap: break-word; overflow-wrap: anywhere;
+}
+.tw-text .fx-link { color: var(--tw-blue); }
+
+.tw-meta { color: var(--tw-sec); font-size: 15px; margin-bottom: 12px; }
+.tw-meta b { color: var(--tw-text); font-weight: 700; }
+
+.tw-divider { border-top: 1px solid var(--tw-border); }
+
+.tw-stats { display: flex; padding: 12px 2px; border-bottom: 1px solid var(--tw-border); font-size: 14px; color: var(--tw-sec); }
+.tw-stats .tw-stat { margin-right: 20px; }
+.tw-stats .tw-stat b { color: var(--tw-text); font-weight: 700; }
+
+.tw-actions { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px 4px; color: var(--tw-sec); }
+.tw-act { display: inline-flex; align-items: center; font-size: 13px; }
+.tw-act svg { width: 18.75px; height: 18.75px; fill: currentColor; margin-right: 6px; display: block; }
+.tw-act.like svg { }
+.tw-act .tw-c { min-width: 8px; }
+
+/* watermark baked into the export */
+.tw-capture .fx-watermark { color: var(--tw-sec); opacity: .8; margin-top: 14px; }

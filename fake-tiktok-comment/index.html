@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake TikTok Comment Generator — Free Comment Maker | FauxPost</title>
+  <meta name="description" content="Free fake TikTok comment generator. Make a realistic viral-looking TikTok comment with any username, avatar, verified check and like count. No signup — download as PNG.">
+  <link rel="canonical" href="https://fauxpost.app/fake-tiktok-comment/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <meta name="google-adsense-account" content="ca-pub-PLACEHOLDER">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fake TikTok Comment Generator">
+  <meta property="og:description" content="Make a realistic fake TikTok comment for memes & mockups. Free, no signup, works on mobile.">
+  <meta property="og:url" content="https://fauxpost.app/fake-tiktok-comment/">
+  <meta property="og:image" content="https://fauxpost.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0d12">
+
+  <link rel="stylesheet" href="../vendor/nvds/tokens.css">
+  <link rel="stylesheet" href="../vendor/nvds/ds.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tiktok.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Fake TikTok Comment Generator","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}
+  </script>
+</head>
+<body>
+  <a class="nv-skip-link" href="#main">Skip to content</a>
+  <main id="main" class="fx-wrap">
+    <div class="fx-topbar"><a class="fx-brand" href="../"><span class="fx-logo">F</span> Faux<b>Post</b></a></div>
+    <a class="fx-back" href="../">‹ All generators</a>
+    <header class="fx-hero" style="padding:10px 0 18px">
+      <h1 style="font-size:clamp(1.7rem,1.3rem+2vw,2.6rem)">Fake TikTok Comment Generator</h1>
+      <p>Make a viral-looking TikTok comment and download it as a PNG. Everything stays in your browser.</p>
+    </header>
+
+    <div class="fx-editor">
+      <section class="fx-panel" aria-label="Comment options">
+        <h2>Customize</h2>
+        <p class="fx-panel-sub">Edit anything — the preview updates live.</p>
+
+        <div class="fx-field">
+          <label>Profile photo</label>
+          <label class="fx-file"><span class="fx-file-btn">Upload avatar</span>
+            <input type="file" id="tk-avatar-input" accept="image/*"><span id="tk-avatar-name">stays on your device</span>
+          </label>
+        </div>
+        <div class="fx-field">
+          <label for="tk-user-input">Username</label>
+          <input type="text" id="tk-user-input" value="user1234" maxlength="30">
+        </div>
+        <div class="fx-field">
+          <label class="fx-check"><input type="checkbox" id="tk-verified-input"> Verified check</label>
+        </div>
+        <div class="fx-field">
+          <label for="tk-text-input">Comment</label>
+          <textarea id="tk-text-input" maxlength="400">no way this is fake 💀 the detail is insane</textarea>
+        </div>
+        <div class="fx-field">
+          <div class="fx-row">
+            <div><label for="tk-time-input">Time</label><input type="text" id="tk-time-input" value="2-6"></div>
+            <div><label for="tk-likes-input">Likes</label><input type="text" id="tk-likes-input" value="12400"></div>
+          </div>
+        </div>
+        <div class="fx-field">
+          <label class="fx-check"><input type="checkbox" id="tk-liked-input"> Heart filled (liked)</label>
+        </div>
+        <div class="fx-field">
+          <label>Theme</label>
+          <div class="fx-seg" id="tk-theme" role="group" aria-label="Theme">
+            <button type="button" data-theme="dark" aria-pressed="true">Dark</button>
+            <button type="button" data-theme="light" aria-pressed="false">Light</button>
+          </div>
+        </div>
+        <button class="fx-generate" id="tk-generate" type="button">⬇ Generate PNG</button>
+        <button class="fx-prolink" type="button" data-pro-trigger>🔓 Remove watermark</button>
+      </section>
+
+      <section aria-label="Preview">
+        <div class="fx-stage">
+          <div class="fx-scaler" id="tk-scaler">
+            <div class="fx-capture tk-capture" id="capture" data-theme="dark">
+              <div class="tk-card">
+                <div class="tk-avatar" id="tk-avatar"><span class="tk-ava-fallback" id="tk-ava-fallback">U</span></div>
+                <div class="tk-body">
+                  <div class="tk-user"><span id="tk-user">user1234</span>
+                    <span class="tk-verified" id="tk-verified" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>
+                  </div>
+                  <div class="tk-text" id="tk-text"></div>
+                  <div class="tk-meta"><span class="tk-time" id="tk-time">2-6</span><span class="tk-reply">Reply</span></div>
+                </div>
+                <div class="tk-like" id="tk-like">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  <span class="tk-likes" id="tk-likes">12.4K</span>
+                </div>
+              </div>
+              <div class="fx-watermark">fauxpost.app</div>
+            </div>
+          </div>
+        </div>
+        <p class="fx-stage-hint">Preview scales to fit — the exported PNG is full resolution.</p>
+      </section>
+    </div>
+
+    <div class="fx-disclaimer"><b>For memes, parody & mockups only.</b> Don't use fake comments to impersonate or harass real people.</div>
+    <footer class="fx-footer"><p>100% in your browser · nothing is uploaded · <a href="../">FauxPost Studio</a></p></footer>
+  </main>
+
+  <script src="../vendor/nvds/ds.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="../shared/export.js"></script>
+  <script src="../shared/pro.js"></script>
+  <script src="tiktok.js" defer></script>
+</body>
+</html>

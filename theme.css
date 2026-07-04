@@ -1,0 +1,9 @@
+/* FauxPost Studio — tool chrome theme (dark-only, premium).
+   NOTE: this styles the TOOL's own UI. The fake posts define their OWN
+   platform-accurate light/dark inside tweet.css / imessage.css (scoped, isolated). */
+:root, :root[data-theme="dark"] {
+  --bg:#0b0d12; --surface:#14171f; --surface-2:#1c202b;
+  --text:#e9ecf2; --text-muted:#9aa3b2; --border:rgba(255,255,255,.10);
+  --accent:#7c5cff; --accent-hover:#9277ff; --accent-contrast:#ffffff;
+  --up:#34d399; --down:#f87171;
+}

@@ -1,0 +1,35 @@
+/* Fake Instagram DM — SCOPED .ig-* styles. Light + dark. */
+.ig-capture {
+  --bg: #ffffff; --nav-border: #dbdbdb; --text: #000000; --sec: #8e8e8e;
+  --inBg: #efefef; --inText: #000000; --meBg: #3797f0; --meText: #ffffff; --fieldBorder: #dbdbdb;
+  width: 390px; box-sizing: border-box; background: var(--bg);
+  border: 1px solid var(--nav-border); border-radius: 22px; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.ig-capture[data-theme="dark"] { --bg: #000000; --nav-border: #262626; --text: #ffffff; --sec: #a8a8a8; --inBg: #262626; --inText: #ffffff; --fieldBorder: #363636; }
+
+.ig-nav { display: flex; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--nav-border); }
+.ig-back { color: var(--text); font-size: 24px; line-height: 1; width: 22px; flex: 0 0 auto; }
+.ig-nav-ava { width: 34px; height: 34px; border-radius: 50%; background: #c7c7cc; background-size: cover; background-position: center; margin: 0 10px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 14px; overflow: hidden; }
+.ig-nav-ava.has-img .ig-ava-fallback { display: none; }
+.ig-nav-id { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.ig-nav-name { color: var(--text); font-size: 15px; font-weight: 600; display: flex; align-items: center; }
+.ig-verified { display: none; margin-left: 4px; }
+.ig-verified.on { display: inline-flex; }
+.ig-verified svg { width: 14px; height: 14px; fill: #3797f0; display: block; }
+.ig-nav-active { color: var(--sec); font-size: 12px; }
+.ig-nav-icons { color: var(--text); font-size: 19px; flex: 0 0 auto; letter-spacing: 2px; }
+
+.ig-thread { display: flex; flex-direction: column; padding: 14px 12px 8px; }
+.ig-row { display: flex; margin-bottom: 3px; }
+.ig-row.ig-them { justify-content: flex-start; }
+.ig-row.ig-me { justify-content: flex-end; }
+.ig-row.grp-end { margin-bottom: 11px; }
+.ig-bubble { max-width: 72%; padding: 9px 14px; font-size: 15px; line-height: 1.35; border-radius: 22px; word-wrap: break-word; overflow-wrap: anywhere; }
+.ig-them .ig-bubble { background: var(--inBg); color: var(--inText); }
+.ig-me .ig-bubble { background: var(--meBg); color: var(--meText); }
+
+.ig-inputbar { display: flex; align-items: center; padding: 6px 12px 12px; }
+.ig-field { flex: 1; border: 1px solid var(--fieldBorder); border-radius: 22px; padding: 9px 14px; color: var(--sec); font-size: 14px; display: flex; align-items: center; justify-content: space-between; }
+
+.ig-capture .fx-watermark { color: var(--sec); opacity: .85; padding: 2px 0 10px; margin: 0; }
