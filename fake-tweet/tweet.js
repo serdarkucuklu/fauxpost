@@ -88,7 +88,7 @@
     filename: "fake-tweet.png",
     scale: 3,
     shareTitle: "Fake Tweet",
-    shareText: "Made with fauxpost.app",
+    shareText: "Made with fauxpost.vercel.app",
   }));
 
   render();

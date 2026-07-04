@@ -9,7 +9,7 @@ Domain + AdSense are deliberately deferred — everything below works on the fre
    `/api` serverless functions automatically (installs `package.json` deps). Free tier.
 3. You get `https://<name>.vercel.app`. That's live. (Custom domain later = one setting, nothing breaks.)
 4. After you know the URL, tell me — I'll set the real URL in the OG tags, canonical, sitemap, and the
-   export watermark (currently `fauxpost.app` placeholder).
+   export watermark (currently `fauxpost.vercel.app` placeholder).
 
 ## 2. Freemium (LemonSqueezy) — the direct-payment leg
 LemonSqueezy is **merchant of record**: it handles global VAT/tax and lets you sell as an individual
@@ -30,7 +30,7 @@ The `/api/tweet` function renders a tweet PNG server-side (satori, no headless b
 3. `POST /api/imessage` (thread JSON) is the next endpoint to add (fast-follow).
 
 ## 4. Later (deferred, needs a domain)
-- Buy a domain (e.g. fauxpost.app) → add to Vercel → I update URLs/watermark.
+- Buy a domain (e.g. fauxpost.vercel.app) → add to Vercel → I update URLs/watermark.
 - Apply for **AdSense** (needs the domain; rejects vercel.app subdomains). Placeholders already in place.
 
 ## Params reference — GET /api/tweet

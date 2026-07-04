@@ -33,7 +33,7 @@
     render();
   });
 
-  window.FauxExport.bindButton($("#tk-generate"), () => capture, () => ({ filename: "fake-tiktok-comment.png", scale: 3, shareTitle: "Fake TikTok Comment", shareText: "Made with fauxpost.app" }));
+  window.FauxExport.bindButton($("#tk-generate"), () => capture, () => ({ filename: "fake-tiktok-comment.png", scale: 3, shareTitle: "Fake TikTok Comment", shareText: "Made with fauxpost.vercel.app" }));
 
   render();
   fitPreview($(".fx-stage"), $("#tk-scaler"), capture);

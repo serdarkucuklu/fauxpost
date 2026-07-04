@@ -74,7 +74,7 @@
   });
 
   bindAvatar($("#ig-avatar-input"), $("#ig-avatar"), () => { $("#ig-avatar-name").textContent = "photo added ✓"; });
-  window.FauxExport.bindButton($("#ig-generate"), () => capture, () => ({ filename: "fake-instagram-dm.png", scale: 3, shareTitle: "Fake Instagram DM", shareText: "Made with fauxpost.app" }));
+  window.FauxExport.bindButton($("#ig-generate"), () => capture, () => ({ filename: "fake-instagram-dm.png", scale: 3, shareTitle: "Fake Instagram DM", shareText: "Made with fauxpost.vercel.app" }));
 
   syncUser();
   renderEditor();

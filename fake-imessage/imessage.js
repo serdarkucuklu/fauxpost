@@ -104,7 +104,7 @@
     filename: "fake-imessage.png",
     scale: 3,
     shareTitle: "Fake iMessage",
-    shareText: "Made with fauxpost.app",
+    shareText: "Made with fauxpost.vercel.app",
   }));
 
   // ── init ──────────────────────────────────────────────────────────────────

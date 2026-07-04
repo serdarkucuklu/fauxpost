@@ -33,7 +33,7 @@ fake-imessage/        iPhone chat generator (scoped .im-*, light/dark)
   modal always shows the image with a "long-press to save" hint (the ParaGraf lesson).
 
 ## Ethics
-Clear "for memes/parody/mockups only" disclaimer + a `fauxpost.app` watermark baked into every export.
+Clear "for memes/parody/mockups only" disclaimer + a `fauxpost.vercel.app` watermark baked into every export.
 
 ## Deploy
 Own GitHub repo → Vercel (static, directory routing). Update `og.png`, real AdSense client/slot ids,
